@@ -6,17 +6,20 @@
 #    By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/22 09:37:40 by qdecross          #+#    #+#              #
-#    Updated: 2026/04/22 09:42:59 by qdecross         ###   ########.fr        #
+#    Updated: 2026/04/22 15:01:16 by qdecross         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CC          = cc
-CC_FLAGS    = -Wall -Wextra -Werror -MMD -MP
+CC_FLAGS    = -Wall -Wextra -Werror -pthread -g
 
-INC         = codexion.h
 NAME        = codexion
-INCLUDES    = -I. -I
-SRC         = main.c
+INC         = coders/codexion.h\
+			  coders/struct.h
+SRC         = main.c\
+			  parcing.c\
+			  tools.c
+INCLUDES    = -I.
 
 OBJ         = $(SRC:%.c=obj/%.o)
 DEP         = $(SRC:%.c=obj/%.d)
@@ -28,7 +31,7 @@ $(NAME): $(OBJ)
 
 obj/%.o: %.c 
 	@mkdir -p $(dir $@)
-	$(CC) $(CC_FLAGS) -c $< -o $@
+	$(CC) $(CC_FLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
 	rm -rf obj
