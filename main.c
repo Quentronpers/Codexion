@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 10:17:32 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/22 14:35:49 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/23 10:35:54 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,4 +23,3 @@ int	main(int argc, char **argv)
 	printf("number of coders = %zu", args.number_of_coders);
 	return (0);
 }
-

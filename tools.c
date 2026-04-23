@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 13:40:54 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/22 13:51:22 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/23 10:12:13 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,4 +23,14 @@ void	struct_initializer(void *s, size_t n)
 		*(tmp++) = 0;
 		n--;
 	}
+}
+
+size_t	get_time_in_ms(void)
+{
+	struct timeval	timestamp;
+	size_t			formatted_time;
+
+	gettimeofday(&timestamp, NULL);
+	formatted_time = (timestamp.tv_sec * 1000) + (timestamp.tv_usec / 1000);
+	return (formatted_time);
 }
