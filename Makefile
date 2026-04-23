@@ -6,7 +6,7 @@
 #    By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/22 09:37:40 by qdecross          #+#    #+#              #
-#    Updated: 2026/04/22 15:01:16 by qdecross         ###   ########.fr        #
+#    Updated: 2026/04/23 15:34:25 by qdecross         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,9 @@ INC         = coders/codexion.h\
 			  coders/struct.h
 SRC         = main.c\
 			  parcing.c\
-			  tools.c
+			  tools.c\
+			  simulation.c\
+			  monitor.c
 INCLUDES    = -I.
 
 OBJ         = $(SRC:%.c=obj/%.o)

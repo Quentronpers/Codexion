@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:35:52 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/23 10:35:06 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/23 14:54:00 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,11 +30,13 @@ typedef struct s_arguments
 typedef struct s_coder
 {
 	size_t			coder_id;
+	pthread_t		thread;
 	size_t			nb_compilations;
 	size_t			last_compile_time;
 	pthread_mutex_t	time_lock;
 	pthread_mutex_t	*left_dongle;
 	pthread_mutex_t	*right_dongle;
+	struct s_data	*data;
 }	t_coder;
 
 typedef struct s_data
