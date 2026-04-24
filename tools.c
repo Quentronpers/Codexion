@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 13:40:54 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/23 10:12:13 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/24 11:15:03 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,4 +33,29 @@ size_t	get_time_in_ms(void)
 	gettimeofday(&timestamp, NULL);
 	formatted_time = (timestamp.tv_sec * 1000) + (timestamp.tv_usec / 1000);
 	return (formatted_time);
+}
+
+size_t	check_death(t_data *data)
+{
+	size_t	status;
+
+	pthread_mutex_lock(&data->death_lock);
+	status = data->is_dead;
+	pthread_mutex_unlock(&data->death_lock);
+	return (status);
+}
+
+void	print_action(t_coder *coder, char *action)
+{
+	size_t	time_passed;
+
+	time_passed = 0;
+	pthread_mutex_lock(&coder->data->lock_print);
+	if (check_death(coder->data) == 0)
+	{
+		time_passed = get_time_in_ms() - coder->data->beginning_time;
+		printf("%zums - Coder [%zu] %s\n", time_passed, coder->coder_id,
+			action);
+	}
+	pthread_mutex_unlock(&coder->data->lock_print);
 }

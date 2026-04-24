@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 11:35:52 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/23 14:54:00 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/24 10:20:47 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,9 @@ typedef struct s_data
 {
 	t_arguments		*rules;
 	size_t			beginning_time;
+	size_t			is_dead;
 	pthread_mutex_t	lock_print;
+	pthread_mutex_t	death_lock;
 	pthread_mutex_t	*dongles;
 	t_coder			*coders;
 }	t_data;

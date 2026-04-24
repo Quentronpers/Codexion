@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 10:17:32 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/23 16:04:50 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/24 11:00:18 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ static int	launch_simulation(t_data *data)
 		}
 		i++;
 	}
-	create_monitor(data, &monitor_thread);
+	monitoring(data, &monitor_thread);
 	pthread_join(monitor_thread, NULL);
 	i = 0;
 	while (i < data->rules->number_of_coders)
@@ -56,6 +56,7 @@ static void	coders_initialisation(t_data *data)
 		data->coders[i].left_dongle = &data->dongles[i];
 		data->coders[i].right_dongle = &data->dongles[(i + 1) % nb_coder];
 		data->coders[i].data = data;
+		data->coders[i].last_compile_time = data->beginning_time;
 		i++;
 	}
 }
@@ -65,7 +66,9 @@ static void	data_mutex_initialisation(t_data *data)
 	size_t	i;
 
 	i = 0;
+	data->beginning_time = get_time_in_ms();
 	pthread_mutex_init(&data->lock_print, NULL);
+	pthread_mutex_init(&data->death_lock, NULL);
 	while (i < data->rules->number_of_coders)
 	{
 		pthread_mutex_init(&data->dongles[i], NULL);
