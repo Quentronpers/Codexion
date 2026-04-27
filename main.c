@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 10:17:32 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/24 11:00:18 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/27 12:03:32 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,19 +61,46 @@ static void	coders_initialisation(t_data *data)
 	}
 }
 
-static void	data_mutex_initialisation(t_data *data)
+static int	data_initialisation(t_data *data, t_arguments *args)
+{
+	data->rules = args;
+	data->coders = malloc(sizeof(t_coder) * args->number_of_coders);
+	data->dongles = malloc(sizeof(t_dongle) * args->number_of_coders);
+	if (!data->coders || !data->dongles)
+		return (print_error("Memory allocation failed\n"));
+	data->beginning_time = get_time_in_ms();
+	pthread_mutex_init(&data->lock_print, NULL);
+	pthread_mutex_init(&data->death_lock, NULL);
+	return (0);
+}
+
+
+static int	data_dongle_initialisation(t_data *data)
 {
 	size_t	i;
 
 	i = 0;
-	data->beginning_time = get_time_in_ms();
-	pthread_mutex_init(&data->lock_print, NULL);
-	pthread_mutex_init(&data->death_lock, NULL);
 	while (i < data->rules->number_of_coders)
 	{
-		pthread_mutex_init(&data->dongles[i], NULL);
+		pthread_mutex_init(&data->dongles[i].lock, NULL);
+		pthread_cond_init(&data->dongles[i].cond, NULL);
+		data->dongles[i].is_available = 1;
+		data->dongles[i].available_after = 0;
+		data->dongles[i].wait_queue = malloc(sizeof(t_heap) * 1);
+		if (!data->dongles[i].wait_queue)
+			return (print_error("Memory allocation failed\n"));
+		data->dongles[i].wait_queue->req_tab = malloc(sizeof(t_request) * 2);
+		if (!data->dongles[i].wait_queue->req_tab)
+			return (print_error("Memory allocation failed\n"));
+		data->dongles[i].wait_queue->queue_size = 0;
+		data->dongles[i].wait_queue->max_queue_size = 2;
+		if (strcmp(data->rules->scheduler, "fifo") == 0)
+			data->dongles[i].wait_queue->sorting = cmp_fifo;
+		else
+			data->dongles[i].wait_queue->sorting = cmp_edf;
 		i++;
 	}
+	return (0);
 }
 
 int	main(int argc, char **argv)
@@ -85,15 +112,9 @@ int	main(int argc, char **argv)
 	struct_initializer(&data, sizeof(t_data));
 	if (parsing(argc, argv, &args) != 0)
 		return (1);
-	data.rules = &args;
-	data.coders = malloc(sizeof(t_coder) * args.number_of_coders);
-	data.dongles = malloc(sizeof(pthread_mutex_t) * args.number_of_coders);
-	if (!data.coders || !data.dongles)
-	{
-		fprintf(stderr, "Memory allocation failed\n");
+	if (data_initialisation(&data, &args) != 0
+		|| data_dongle_initialisation(&data) != 0)
 		return (1);
-	}
-	data_mutex_initialisation(&data);
 	coders_initialisation(&data);
 	if (launch_simulation(&data) != 0)
 		return (1);

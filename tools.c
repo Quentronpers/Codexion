@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 13:40:54 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/24 11:15:03 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/27 10:51:00 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,4 +58,10 @@ void	print_action(t_coder *coder, char *action)
 			action);
 	}
 	pthread_mutex_unlock(&coder->data->lock_print);
+}
+
+int	print_error(char *error)
+{
+	fprintf(stderr, "%s", error);
+	return (1);
 }

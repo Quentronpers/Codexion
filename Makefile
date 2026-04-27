@@ -6,7 +6,7 @@
 #    By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/22 09:37:40 by qdecross          #+#    #+#              #
-#    Updated: 2026/04/23 15:34:25 by qdecross         ###   ########.fr        #
+#    Updated: 2026/04/27 12:01:46 by qdecross         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,10 +17,12 @@ NAME        = codexion
 INC         = coders/codexion.h\
 			  coders/struct.h
 SRC         = main.c\
-			  parcing.c\
+			  parsing.c\
 			  tools.c\
 			  simulation.c\
-			  monitor.c
+			  monitor.c\
+			  dongle_tools.c\
+			  sorting.c
 INCLUDES    = -I.
 
 OBJ         = $(SRC:%.c=obj/%.o)
