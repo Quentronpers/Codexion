@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/23 13:54:47 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/27 12:10:46 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/27 14:00:11 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,8 @@ void	*coder_routine(void *arg)
 	t_coder	*coder;
 
 	coder = (t_coder *)arg;
+	if (coder->coder_id % 2 == 0)
+		usleep(1000);
 	while (!check_death(coder->data))
 	{
 		take_dongle(coder);
