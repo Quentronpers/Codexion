@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 10:17:32 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/27 12:03:32 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/27 14:11:25 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,6 +117,10 @@ int	main(int argc, char **argv)
 		return (1);
 	coders_initialisation(&data);
 	if (launch_simulation(&data) != 0)
+	{
+		clean_simulation(&data);
 		return (1);
+	}
+	clean_simulation(&data);
 	return (0);
 }

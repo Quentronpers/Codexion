@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 10:17:37 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/27 12:01:27 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/27 14:10:58 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,5 +34,6 @@ int			cmp_edf(t_request *a, t_request *b);
 int			print_error(char *error);
 t_request	pop_request(t_heap *heap);
 void		push_request(t_heap *heap, t_request new_req);
+void		clean_simulation(t_data *data);
 
 #endif

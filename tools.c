@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 13:40:54 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/27 10:51:00 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/27 14:22:11 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ void	print_action(t_coder *coder, char *action)
 	if (check_death(coder->data) == 0)
 	{
 		time_passed = get_time_in_ms() - coder->data->beginning_time;
-		printf("%zums - Coder [%zu] %s\n", time_passed, coder->coder_id,
+		printf("%zu %zu %s\n", time_passed, coder->coder_id,
 			action);
 	}
 	pthread_mutex_unlock(&coder->data->lock_print);

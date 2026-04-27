@@ -6,12 +6,12 @@
 #    By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/22 09:37:40 by qdecross          #+#    #+#              #
-#    Updated: 2026/04/27 12:01:46 by qdecross         ###   ########.fr        #
+#    Updated: 2026/04/27 14:16:26 by qdecross         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CC          = cc
-CC_FLAGS    = -Wall -Wextra -Werror -pthread -g
+CC_FLAGS    = -Wall -Wextra -Werror -MMD -MP -pthread
 
 NAME        = codexion
 INC         = coders/codexion.h\
@@ -22,7 +22,8 @@ SRC         = main.c\
 			  simulation.c\
 			  monitor.c\
 			  dongle_tools.c\
-			  sorting.c
+			  sorting.c\
+			  memory.c
 INCLUDES    = -I.
 
 OBJ         = $(SRC:%.c=obj/%.o)
@@ -44,5 +45,7 @@ fclean: clean
 	rm -rf $(NAME)
 
 re: fclean all
+
+-include $(DEP)
 
 .PHONY: all clean fclean re
