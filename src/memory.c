@@ -6,12 +6,12 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/27 14:09:00 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/27 14:10:01 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/28 10:32:06 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "coders/codexion.h"
-#include "coders/struct.h"
+#include "inc/codexion.h"
+#include "inc/struct.h"
 
 void	clean_simulation(t_data *data)
 {

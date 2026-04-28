@@ -6,12 +6,12 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/24 14:12:18 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/27 13:51:02 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/28 10:32:06 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "coders/codexion.h"
-#include "coders/struct.h"
+#include "inc/codexion.h"
+#include "inc/struct.h"
 
 static void	sleep_type(t_coder *coder, t_dongle *dongle)
 {

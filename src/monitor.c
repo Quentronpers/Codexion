@@ -6,12 +6,12 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/23 15:31:49 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/27 13:53:14 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/28 10:32:06 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "coders/codexion.h"
-#include "coders/struct.h"
+#include "inc/codexion.h"
+#include "inc/struct.h"
 
 static int	is_finished(t_data *data, size_t finished_coders)
 {
@@ -23,7 +23,6 @@ static int	is_finished(t_data *data, size_t finished_coders)
 		pthread_mutex_lock(&data->death_lock);
 		data->is_dead = 1;
 		pthread_mutex_unlock(&data->death_lock);
-		printf("Simulation finished: All coders reached the target.\n");
 		while (i < data->rules->number_of_coders)
 		{
 			pthread_cond_broadcast(&data->dongles[i].cond);
@@ -42,7 +41,7 @@ static int	burnout_check(t_data *data, size_t i)
 	if (get_time_in_ms() - data->coders[i].last_compile_time
 		>= data->rules->time_to_burnout)
 	{
-		print_action(&data->coders[i], "died");
+		print_action(&data->coders[i], "burned out");
 		pthread_mutex_lock(&data->death_lock);
 		data->is_dead = 1;
 		pthread_mutex_unlock(&data->death_lock);

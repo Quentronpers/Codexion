@@ -6,7 +6,7 @@
 #    By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/22 09:37:40 by qdecross          #+#    #+#              #
-#    Updated: 2026/04/28 09:41:07 by qdecross         ###   ########.fr        #
+#    Updated: 2026/04/28 10:34:48 by qdecross         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,16 +14,16 @@ CC          = cc
 CC_FLAGS    = -Wall -Wextra -Werror -MMD -MP -pthread
 
 NAME        = codexion
-INC         = coders/codexion.h\
-			  coders/struct.h
-SRC         = main.c\
-			  parsing.c\
-			  tools.c\
-			  simulation.c\
-			  monitor.c\
-			  dongle_tools.c\
-			  sorting.c\
-			  memory.c
+INC         = inc/codexion.h\
+			  inc/struct.h
+SRC         = src/main.c\
+			  src/parsing.c\
+			  src/tools.c\
+			  src/simulation.c\
+			  src/monitor.c\
+			  src/dongle_tools.c\
+			  src/sorting.c\
+			  src/memory.c
 INCLUDES    = -I.
 
 OBJ         = $(SRC:%.c=obj/%.o)

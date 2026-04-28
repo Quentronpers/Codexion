@@ -6,12 +6,12 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 10:40:38 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/28 09:30:10 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/28 10:32:06 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "coders/codexion.h"
-#include "coders/struct.h"
+#include "inc/codexion.h"
+#include "inc/struct.h"
 
 static int	safe_atoi(const char *str, size_t *result)
 {

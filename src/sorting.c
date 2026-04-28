@@ -6,12 +6,12 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/27 08:36:59 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/27 13:27:51 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/28 10:32:06 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "coders/codexion.h"
-#include "coders/struct.h"
+#include "inc/codexion.h"
+#include "inc/struct.h"
 
 int	cmp_fifo(t_request *a, t_request *b)
 {
@@ -27,6 +27,11 @@ int	cmp_edf(t_request *a, t_request *b)
 	if (a->deadline < b->deadline)
 	{
 		return (1);
+	}
+	else if (a->deadline == b->deadline)
+	{
+		if (a->arrival_time < b->arrival_time)
+			return (1);
 	}
 	return (0);
 }
