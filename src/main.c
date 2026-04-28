@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 10:17:32 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/28 10:32:06 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/28 10:51:39 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,6 @@ static int	data_initialisation(t_data *data, t_arguments *args)
 	pthread_mutex_init(&data->death_lock, NULL);
 	return (0);
 }
-
 
 static int	data_dongle_initialisation(t_data *data)
 {
