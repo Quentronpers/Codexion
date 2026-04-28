@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 10:17:32 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/27 14:11:25 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/28 07:57:09 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ static void	coders_initialisation(t_data *data)
 		data->coders[i].right_dongle = &data->dongles[(i + 1) % nb_coder];
 		data->coders[i].data = data;
 		data->coders[i].last_compile_time = data->beginning_time;
+		data->coders[i].nb_compilations = 0;
 		i++;
 	}
 }
