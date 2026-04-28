@@ -1,17 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parcing.c                                          :+:      :+:    :+:   */
+/*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 10:40:38 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/22 15:52:45 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/28 09:30:10 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "coders/codexion.h"
 #include "coders/struct.h"
+
+static int	safe_atoi(const char *str, size_t *result)
+{
+	size_t	res;
+	size_t	i;
+	size_t	max_val;
+
+	res = 0;
+	i = 0;
+	max_val = (size_t)-1;
+	while (str[i] >= '0' && str[i] <= '9')
+	{
+		if (res > (max_val - (str[i] - '0')) / 10)
+			return (1);
+		res = (res * 10) + (str[i] - '0');
+		i++;
+	}
+	*result = res;
+	return (0);
+}
 
 static int	parsing_int(int ac, char **av)
 {
@@ -51,13 +71,14 @@ static int	parsing_scheduler(char *scheduler)
 
 static int	args_filler(char **av, t_arguments *args)
 {
-	args->number_of_coders = atoi(av[1]);
-	args->time_to_burnout = atoi(av[2]);
-	args->time_to_compile = atoi(av[3]);
-	args->time_to_debug = atoi(av[4]);
-	args->time_to_refactor = atoi(av[5]);
-	args->number_of_compiles_required = atoi(av[6]);
-	args->dongle_cooldown = atoi(av[7]);
+	if (safe_atoi(av[1], &args->number_of_coders) != 0
+		|| safe_atoi(av[2], &args->time_to_burnout) != 0
+		|| safe_atoi(av[3], &args->time_to_compile) != 0
+		|| safe_atoi(av[4], &args->time_to_debug) != 0
+		|| safe_atoi(av[5], &args->time_to_refactor) != 0
+		|| safe_atoi(av[6], &args->number_of_compiles_required) != 0
+		|| safe_atoi(av[7], &args->dongle_cooldown) != 0)
+		return (1);
 	args->scheduler = av[8];
 	if (args->number_of_coders == 0
 		|| args->time_to_burnout == 0
@@ -89,7 +110,7 @@ int	parsing(int ac, char **av, t_arguments *args)
 	}
 	else if (args_filler(av, args) != 0)
 	{
-		fprintf(stderr, "All numbers must be positivs and greater than 0");
+		fprintf(stderr, "Numbers must be greater than 0, and fit in size_t");
 		return (1);
 	}
 	return (0);
