@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 10:17:37 by qdecross          #+#    #+#             */
-/*   Updated: 2026/04/27 14:10:58 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/04/29 09:27:05 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,5 +35,7 @@ int			print_error(char *error);
 t_request	pop_request(t_heap *heap);
 void		push_request(t_heap *heap, t_request new_req);
 void		clean_simulation(t_data *data);
+int			data_initialisation(t_data *data, t_arguments *args);
+int			data_dongle_initialisation(t_data *data, size_t i);
 
 #endif
